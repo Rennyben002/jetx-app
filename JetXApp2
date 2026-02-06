@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<title>JetX Time Signals</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#0f172a;
+  color:#fff;
+  text-align:center;
+}
+.container{padding:15px;}
+h1{margin-bottom:10px}
+
+/* SUBSCRIPTION */
+#subscription{margin-top:20px;}
+.sub-box{
+  background:#1e293b;
+  padding:15px;
+  border-radius:12px;
+  margin:12px 0;
+}
+input,button{
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  border:none;
+  font-size:16px;
+  margin-top:10px;
+}
+button.verify{
+  background:#22c55e;
+  color:#000;
+  font-weight:bold;
+}
+.error{color:#f87171;margin-top:10px}
+
+/* APP */
+#app{display:none;}
+#nextBtn{
+  background:#3b82f6;
+  color:#fff;
+  font-weight:bold;
+  margin-top:12px;
+  padding:12px;
+  border-radius:10px;
+  box-shadow:0 0 8px red;
+}
+
+/* ODDS */
+.odds{display:flex;gap:10px;margin:15px 0;}
+.odds div{
+  flex:1;
+  padding:15px;
+  border-radius:10px;
+  font-size:20px;
+  font-weight:bold;
+}
+.blue{background:#2563eb;}
+.green{background:#16a34a;}
+
+/* SIGNALS */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+}
+.signal{
+  padding:10px;
+  border-radius:8px;
+  font-weight:bold;
+  color:#fff;
+}
+.signal.blue{background:#2563eb;}
+.signal.green{background:#16a34a;}
+
+.notice{
+  font-size:12px;
+  margin-top:10px;
+  color:#facc15;
+}
+
+/* ADMIN */
+#adminPanel{
+  display:none;
+  background:#111827;
+  padding:15px;
+  border-radius:12px;
+  margin-top:20px;
+}
+.admin-btn{
+  background:#f97316;
+  color:#fff;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- SUBSCRIPTION -->
+<div id="subscription">
+  <h1>JetX Time Signals</h1>
+
+  <div class="sub-box">
+    <b>Weekly – 3000 TSH</b><br>
+    Lipa Number: <b>22522526</b><br>
+    Anton Samwel
+  </div>
+
+  <div class="sub-box">
+    <b>Monthly – 5000 TSH</b><br>
+    Lipa Number: <b>22522526</b><br>
+    Anton Samwel
+  </div>
+
+  <input id="codeInput" placeholder="Weka Subscription Code">
+  <button class="verify" onclick="verifyCode()">VERIFY CODE</button>
+  <div class="error" id="errorMsg"></div>
+
+  <p style="margin-top:10px">
+    <a href="https://wa.me/255611025037" style="color:#22c55e">
+      Wasiliana na Admin (WhatsApp)
+    </a>
+  </p>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <h1>JetX Signals</h1>
+
+  <button id="nextBtn" onclick="generateAll()">NEXT SIGNALS</button>
+
+  <div class="odds">
+    <div class="blue" id="oddLow">2.00</div>
+    <div class="green" id="oddHigh">5.01</div>
+  </div>
+
+  <div class="grid" id="signals"></div>
+
+  <div class="notice">
+    Sekunde zinaweza kudelay hadi sekunde 15+ au 15-
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div id="adminPanel">
+  <h2>Admin Panel</h2>
+  <input id="adminPass" placeholder="Admin Passcode">
+  <button class="admin-btn" onclick="unlockAdmin()">UNLOCK</button>
+</div>
+
+</div>
+
+<script>
+/* CODES */
+const weeklyCodes = ["JETX-W7-1111"];
+const monthlyCodes = ["JETX-M30-2222"];
+
+/* VERIFY */
+function verifyCode(){
+  const code = document.getElementById("codeInput").value.trim();
+  if(weeklyCodes.includes(code) || monthlyCodes.includes(code)){
+    document.getElementById("subscription").style.display="none";
+    document.getElementById("app").style.display="block";
+    generateAll();
+  }else{
+    document.getElementById("errorMsg").innerText="Invalid subscription code";
+  }
+}
+
+/* RANDOM */
+function randomBetween(min,max){
+  return (Math.random()*(max-min)+min).toFixed(2);
+}
+function randomTime(){
+  const h=String(new Date().getHours()).padStart(2,"0");
+  const m=String(Math.random()*60|0).padStart(2,"0");
+  const s=String(Math.random()*60|0).padStart(2,"0");
+  return `${h}:${m}:${s}`;
+}
+
+/* GENERATE */
+function generateAll(){
+  document.getElementById("oddLow").innerText=randomBetween(2,5);
+
+  const high = Math.random()<0.2 ? randomBetween(5.01,10) : randomBetween(2,5);
+  document.getElementById("oddHigh").innerText=high;
+
+  const grid=document.getElementById("signals");
+  grid.innerHTML="";
+  for(let i=0;i<16;i++){
+    const d=document.createElement("div");
+    d.className="signal " + (Math.random()<0.2?"green":"blue");
+    d.innerText=randomTime();
+    grid.appendChild(d);
+  }
+
+  if(navigator.vibrate) navigator.vibrate(100);
+}
+
+/* ADMIN */
+document.getElementById("codeInput").addEventListener("click",()=>{
+  document.getElementById("adminPanel").style.display="block";
+});
+function unlockAdmin(){
+  const pass=document.getElementById("adminPass").value;
+  if(pass==="2022"){
+    alert("Admin unlocked");
+  }else{
+    alert("Wrong passcode");
+  }
+}
+</script>
+
+</body>
+</html>
